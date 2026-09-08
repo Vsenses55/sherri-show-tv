@@ -10,6 +10,7 @@ import { ContentSection } from "./components/ContentSection";
 import { About } from "./components/About";
 import { StayConnected } from "./components/StayConnected";
 import { SherriMoments } from "./components/SherriMoments";
+import { ScrollReveal } from "./components/ScrollReveal";
 import { Link } from "react-router";
 import imgSherriBanner728X901 from "figma:asset/b814c09559e840f08c23af5fd54c2a70380c4b63.png";
 import imgSherriPostLarge1 from "figma:asset/81b47cc877e50c72a0bb2a57f6eb6c8ef74369a5.png";
@@ -32,11 +33,11 @@ export default function MyPage() {
 
       {/* Ticker */}
       <div className="pt-[24px] min-[834px]:pt-[32px] min-[1376px]:pt-[40px] pb-[40px]">
-        <Ticker 
+        <Ticker
           items={[
             "Upcoming guest: Oprah Winfrey",
             "Special giveaway this Friday",
-            "New episodes every weekday at 2pm"
+            "New episodes every weekday at 2pm",
           ]}
           speed={50}
         />
@@ -54,159 +55,180 @@ export default function MyPage() {
       </div>
 
       {/* Video Player Section */}
-      <section className="px-[16px] sm:px-[40px] py-[40px] sm:py-[60px]">
-        <div className="max-w-[1200px] mx-auto">
-          <h2 className="font-['Inter:Black',sans-serif] font-black text-[24px] sm:text-[36px] text-[#222] mb-[30px] uppercase">
-            Latest Episode
-          </h2>
-          <VideoPlayer />
-        </div>
-      </section>
+      <ScrollReveal>
+        <section className="px-[16px] sm:px-[40px] py-[40px] sm:py-[60px]">
+          <div className="max-w-[1200px] mx-auto">
+            <h2 className="font-['Inter:Black',sans-serif] font-black text-[24px] sm:text-[36px] text-[#222] mb-[30px] uppercase">
+              Latest Episode
+            </h2>
+            <VideoPlayer />
+          </div>
+        </section>
+      </ScrollReveal>
 
       {/* Content Section with Sidebar */}
-      <ContentSection
-        title="THE SHERRI SHOW"
-        featuredPost={{
-          imageUrl: imgSherriPostLarge1,
-          category: "CATEGORY TITLE",
-          title: "The show episode title with an extra long headline"
-        }}
-        posts={[
-          {
-            imageUrl: imgPostRegular1,
+      <ScrollReveal>
+        <ContentSection
+          title="THE SHERRI SHOW"
+          featuredPost={{
+            imageUrl: imgSherriPostLarge1,
             category: "CATEGORY TITLE",
-            title: "A SHOW EPISODE TITLE WITH AN EXTRA LONG HEADLINE"
-          },
-          {
-            imageUrl: imgPostRegular2,
-            category: "CATEGORY TITLE",
-            title: "A SHOW EPISODE TITLE WITH AN EXTRA LONG HEADLINE"
-          },
-          {
-            imageUrl: imgPostRegular3,
-            category: "CATEGORY TITLE",
-            title: "A SHOW EPISODE TITLE WITH AN EXTRA LONG HEADLINE"
-          },
-          {
-            imageUrl: imgPostRegular4,
-            category: "CATEGORY TITLE",
-            title: "A SHOW EPISODE TITLE WITH AN EXTRA LONG HEADLINE"
-          },
-          {
-            imageUrl: imgPostRegular5,
-            category: "CATEGORY TITLE",
-            title: "A SHOW EPISODE TITLE WITH AN EXTRA LONG HEADLINE"
-          },
-          {
-            imageUrl: imgPostRegular6,
-            category: "CATEGORY TITLE",
-            title: "A SHOW EPISODE TITLE WITH AN EXTRA LONG HEADLINE"
-          }
-        ]}
-        comingUpItems={[
-          {
-            imageUrl: imgPostComingUp1,
-            date: "MON, SEPTEMBER 10",
-            guestName: "NAME OF GUEST"
-          },
-          {
-            imageUrl: imgPostComingUp2,
-            date: "MON, SEPTEMBER 10",
-            guestName: "NAME OF GUEST"
-          },
-          {
-            imageUrl: imgPostComingUp3,
-            date: "MON, SEPTEMBER 10",
-            guestName: "NAME OF GUEST"
-          },
-          {
-            imageUrl: imgPostComingUp2,
-            date: "MON, SEPTEMBER 10",
-            guestName: "NAME OF GUEST"
-          }
-        ]}
-        adImageUrl={imgImage7}
-      />
+            title: "The show episode title with an extra long headline",
+          }}
+          posts={[
+            {
+              imageUrl: imgPostRegular1,
+              category: "CATEGORY TITLE",
+              title: "A SHOW EPISODE TITLE WITH AN EXTRA LONG HEADLINE",
+            },
+            {
+              imageUrl: imgPostRegular2,
+              category: "CATEGORY TITLE",
+              title: "A SHOW EPISODE TITLE WITH AN EXTRA LONG HEADLINE",
+            },
+            {
+              imageUrl: imgPostRegular3,
+              category: "CATEGORY TITLE",
+              title: "A SHOW EPISODE TITLE WITH AN EXTRA LONG HEADLINE",
+            },
+            {
+              imageUrl: imgPostRegular4,
+              category: "CATEGORY TITLE",
+              title: "A SHOW EPISODE TITLE WITH AN EXTRA LONG HEADLINE",
+            },
+            {
+              imageUrl: imgPostRegular5,
+              category: "CATEGORY TITLE",
+              title: "A SHOW EPISODE TITLE WITH AN EXTRA LONG HEADLINE",
+            },
+            {
+              imageUrl: imgPostRegular6,
+              category: "CATEGORY TITLE",
+              title: "A SHOW EPISODE TITLE WITH AN EXTRA LONG HEADLINE",
+            },
+          ]}
+          comingUpItems={[
+            {
+              imageUrl: imgPostComingUp1,
+              date: "MON, SEPTEMBER 10",
+              guestName: "NAME OF GUEST",
+            },
+            {
+              imageUrl: imgPostComingUp2,
+              date: "MON, SEPTEMBER 10",
+              guestName: "NAME OF GUEST",
+            },
+            {
+              imageUrl: imgPostComingUp3,
+              date: "MON, SEPTEMBER 10",
+              guestName: "NAME OF GUEST",
+            },
+            {
+              imageUrl: imgPostComingUp2,
+              date: "MON, SEPTEMBER 10",
+              guestName: "NAME OF GUEST",
+            },
+          ]}
+          adImageUrl={imgImage7}
+        />
+      </ScrollReveal>
 
       {/* About Section */}
-      <About />
+      <ScrollReveal>
+        <About />
+      </ScrollReveal>
 
       {/* Sherri Moments */}
-      <SherriMoments />
+      <ScrollReveal>
+        <SherriMoments />
+      </ScrollReveal>
 
       {/* Stay Connected */}
-      <StayConnected />
+      <ScrollReveal>
+        <StayConnected />
+      </ScrollReveal>
 
       {/* Cards Section */}
-      <section className="px-[16px] sm:px-[40px] py-[40px] sm:py-[60px] bg-white">
-        <div className="max-w-[1200px] mx-auto">
-          <h2 className="font-['Inter:Black',sans-serif] font-black text-[24px] sm:text-[36px] text-[#222] mb-[30px] uppercase">
-            Featured Content
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[20px] sm:gap-[30px]">
-            <Card
-              title="Behind the Scenes"
-              description="Get an exclusive look at what happens behind the camera on the Sherri Show."
-              imageUrl="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800"
-            />
-            <Card
-              title="Guest Interviews"
-              description="Watch our favorite celebrity interviews and memorable moments from the show."
-              imageUrl="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800"
-            />
-            <Card
-              title="Community Stories"
-              description="Inspiring stories from our viewers and communities across the country."
-              imageUrl="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800"
-            />
+      <ScrollReveal>
+        <section className="px-[16px] sm:px-[40px] py-[40px] sm:py-[60px] bg-white">
+          <div className="max-w-[1200px] mx-auto">
+            <h2 className="font-['Inter:Black',sans-serif] font-black text-[24px] sm:text-[36px] text-[#222] mb-[30px] uppercase">
+              Featured Content
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[20px] sm:gap-[30px]">
+              <Card
+                title="Behind the Scenes"
+                description="Get an exclusive look at what happens behind the camera on the Sherri Show."
+                imageUrl="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800"
+              />
+              <Card
+                title="Guest Interviews"
+                description="Watch our favorite celebrity interviews and memorable moments from the show."
+                imageUrl="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800"
+              />
+              <Card
+                title="Community Stories"
+                description="Inspiring stories from our viewers and communities across the country."
+                imageUrl="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800"
+              />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </ScrollReveal>
 
       {/* Accordion Section */}
-      <section className="px-[16px] sm:px-[40px] py-[40px] sm:py-[60px]">
-        <div className="max-w-[1200px] mx-auto">
-          <h2 className="font-['Inter:Black',sans-serif] font-black text-[24px] sm:text-[36px] text-[#222] mb-[30px] uppercase">
-            Frequently Asked Questions
-          </h2>
-          <Accordion 
-            items={[
-              {
-                title: "When does the show air?",
-                content: "The Sherri Show airs weekdays. Check your local listings below for specific times in your area."
-              },
-              {
-                title: "How can I get tickets to the show?",
-                content: "Tickets are available through our official website. Visit the tickets page to request seats for upcoming tapings."
-              },
-              {
-                title: "Can I submit a story or topic idea?",
-                content: "Yes! We love hearing from our viewers. You can submit story ideas through our contact form or social media channels."
-              }
-            ]}
-          />
-        </div>
-      </section>
+      <ScrollReveal>
+        <section className="px-[16px] sm:px-[40px] py-[40px] sm:py-[60px]">
+          <div className="max-w-[1200px] mx-auto">
+            <h2 className="font-['Inter:Black',sans-serif] font-black text-[24px] sm:text-[36px] text-[#222] mb-[30px] uppercase">
+              Frequently Asked Questions
+            </h2>
+            <Accordion
+              items={[
+                {
+                  title: "When does the show air?",
+                  content:
+                    "The Sherri Show airs weekdays. Check your local listings below for specific times in your area.",
+                },
+                {
+                  title: "How can I get tickets to the show?",
+                  content:
+                    "Tickets are available through our official website. Visit the tickets page to request seats for upcoming tapings.",
+                },
+                {
+                  title: "Can I submit a story or topic idea?",
+                  content:
+                    "Yes! We love hearing from our viewers. You can submit story ideas through our contact form or social media channels.",
+                },
+              ]}
+            />
+          </div>
+        </section>
+      </ScrollReveal>
 
       {/* Event Calendar */}
-      <section className="px-[16px] sm:px-[40px] py-[40px] sm:py-[60px] bg-white">
-        <div className="max-w-[1200px] mx-auto">
-          <h2 className="font-['Inter:Black',sans-serif] font-black text-[24px] sm:text-[36px] text-[#222] mb-[30px] uppercase">
-            Upcoming Events
-          </h2>
-          <EventCalendar />
-        </div>
-      </section>
+      <ScrollReveal>
+        <section className="px-[16px] sm:px-[40px] py-[40px] sm:py-[60px] bg-white">
+          <div className="max-w-[1200px] mx-auto">
+            <h2 className="font-['Inter:Black',sans-serif] font-black text-[24px] sm:text-[36px] text-[#222] mb-[30px] uppercase">
+              Upcoming Events
+            </h2>
+            <EventCalendar />
+          </div>
+        </section>
+      </ScrollReveal>
 
       {/* Listings */}
-      <section className="px-[16px] sm:px-[40px] py-[40px] sm:py-[60px]">
-        <div className="max-w-[1200px] mx-auto">
-          <h2 className="font-['Inter:Black',sans-serif] font-black text-[24px] sm:text-[36px] text-[#222] mb-[30px] uppercase">
-            Local Listings
-          </h2>
-          <Listings />
-        </div>
-      </section>
+      <ScrollReveal>
+        <section className="px-[16px] sm:px-[40px] py-[40px] sm:py-[60px]">
+          <div className="max-w-[1200px] mx-auto">
+            <h2 className="font-['Inter:Black',sans-serif] font-black text-[24px] sm:text-[36px] text-[#222] mb-[30px] uppercase">
+              Local Listings
+            </h2>
+            <Listings />
+          </div>
+        </section>
+      </ScrollReveal>
 
       {/* Footer */}
       <footer className="px-[16px] sm:px-[40px] pb-[40px]">
