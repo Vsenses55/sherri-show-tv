@@ -2,11 +2,12 @@ import svgPaths from "../../imports/svg-ls1qdwo051";
 
 interface SectionHeaderProps {
   title: string;
+  headingLevel?: "h1" | "h2";
   showSeeMore?: boolean;
   onSeeMoreClick?: () => void;
 }
 
-export function SectionHeader({ title, showSeeMore = true, onSeeMoreClick }: SectionHeaderProps) {
+export function SectionHeader({ title, headingLevel: Heading = "h2", showSeeMore = true, onSeeMoreClick }: SectionHeaderProps) {
   return (
     <div className="flex flex-wrap gap-x-[16px] gap-y-[8px] items-center relative w-full">
       {/* Dots Icon */}
@@ -21,9 +22,9 @@ export function SectionHeader({ title, showSeeMore = true, onSeeMoreClick }: Sec
       </div>
       
       {/* Title - full width on mobile to force see more to next line */}
-      <h2 className="font-['Inter:Black',sans-serif] font-black leading-[1.2] not-italic text-[#222] text-[24px] min-[834px]:text-[32px] min-[1376px]:text-[38px] uppercase basis-full min-[834px]:basis-auto">
+      <Heading className="font-['Inter:Black',sans-serif] font-black leading-[1.2] not-italic text-[#222] text-[24px] min-[834px]:text-[32px] min-[1376px]:text-[38px] uppercase basis-full min-[834px]:basis-auto">
         {title}
-      </h2>
+      </Heading>
       
       {/* See More - on desktop, pushed to right with ml-auto */}
       {showSeeMore && (

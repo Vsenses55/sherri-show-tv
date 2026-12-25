@@ -7,7 +7,7 @@ export function About() {
       <div className="max-w-[1200px] mx-auto">
         <div className="flex flex-wrap gap-[40px] items-center justify-center">
           {/* Image */}
-          <div className="flex-[1_0_0] min-w-[382px] max-w-[504px] aspect-[504/604]">
+          <div className="flex-[1_0_0] min-w-[min(382px,100%)] max-w-[504px] aspect-[504/604]">
             <img 
               alt="About Sherri" 
               className="w-full h-full object-contain" 

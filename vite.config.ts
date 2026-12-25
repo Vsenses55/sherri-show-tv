@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import { copyFileSync } from 'fs'
 import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
@@ -16,6 +17,21 @@ function figmaAssetResolver() {
   }
 }
 
+// GitHub Pages serves 404.html for any address that isn't a real file. Making it
+// a copy of the app lets links like /episodes/77 open directly or be refreshed.
+function githubPagesFallback() {
+  return {
+    name: 'github-pages-fallback',
+    apply: 'build' as const,
+    closeBundle() {
+      copyFileSync(
+        path.resolve(__dirname, 'dist/index.html'),
+        path.resolve(__dirname, 'dist/404.html'),
+      )
+    },
+  }
+}
+
 export default defineConfig({
   base: '/sherri-show-tv/',
   plugins: [
@@ -24,6 +40,7 @@ export default defineConfig({
     // Tailwind is not being actively used – do not remove them
     react(),
     tailwindcss(),
+    githubPagesFallback(),
   ],
   resolve: {
     alias: {

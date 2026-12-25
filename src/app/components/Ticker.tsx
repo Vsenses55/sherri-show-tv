@@ -39,7 +39,7 @@ export function Ticker({
   }, [speed]);
 
   return (
-    <div className="bg-[#f4f4f4] content-stretch flex items-center justify-end relative rounded-[4px] w-[364px] min-[834px]:w-[370px] min-[1376px]:w-[442px] h-[28px] overflow-hidden mx-auto">
+    <div className="bg-[#f4f4f4] content-stretch flex items-center justify-end relative rounded-[4px] w-[364px] max-w-full min-[834px]:w-[370px] min-[1376px]:w-[442px] h-[28px] overflow-hidden mx-auto">
       <div aria-hidden="true" className="absolute border border-[#d3d3d3] border-solid inset-0 pointer-events-none rounded-[4px]" />
       <div className="relative w-full h-full overflow-hidden flex items-center">
         <div 
