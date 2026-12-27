@@ -46,12 +46,20 @@ export function NavigationBar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Lock background scroll while the fullscreen mobile menu is open.
+  // Lock background scroll while the fullscreen mobile menu is open. We
+  // also compensate for the scrollbar that disappears when overflow is
+  // hidden - otherwise the page content (and this bar) shifts right by the
+  // scrollbar's width for as long as the menu is open, which shows up as a
+  // thin sliver of the white page background at the edge of the screen.
   useEffect(() => {
     if (mobileMenuOpen) {
+      const scrollbarWidth =
+        window.innerWidth - document.documentElement.clientWidth;
       document.body.style.overflow = "hidden";
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
       return () => {
         document.body.style.overflow = "";
+        document.body.style.paddingRight = "";
       };
     }
   }, [mobileMenuOpen]);
@@ -99,7 +107,7 @@ export function NavigationBar() {
           {/* Search Overlay - Desktop (covers the menu items, leaves room on
               the right for the fixed search/close toggle button) */}
           {searchOpen && (
-            <div className="hidden min-[834px]:flex absolute top-0 bottom-0 right-4 min-[834px]:right-8 min-[1376px]:right-12 z-10 items-center bg-white">
+            <div className="hidden min-[834px]:flex absolute top-0 bottom-0 right-4 min-[834px]:right-[16px] min-[1376px]:right-[32px] z-10 items-center bg-white">
               <div className="bg-[#e4fafc] flex gap-[8px] h-[28px] items-center pl-[16px] pr-[34px] min-w-[400px]">
                 <div className="h-[13.673px] w-[13.672px] shrink-0">
                   <svg
@@ -193,11 +201,11 @@ export function NavigationBar() {
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 bg-[#1f9bc1] flex flex-col items-center justify-center gap-10 min-[834px]:hidden">
           <button
-            className="absolute top-4 right-4 text-white"
+            className="absolute top-[10px] left-4 text-white"
             onClick={() => setMobileMenuOpen(false)}
             aria-label="Close menu"
           >
-            <X size={28} />
+            <X size={24} />
           </button>
           {NAV_ITEMS.map((item) => (
             <NavLink
