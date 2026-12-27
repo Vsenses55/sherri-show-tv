@@ -1,6 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import svgPaths from "@/imports/svg-6x2gq3pj89";
 import searchSvgPaths from "@/imports/svg-19wyztb5yg";
 import imgLogoSherriUnderline from "figma:asset/871d464770a654b7c804b8a55019b5b6df3d2895.png";
 import imgSherriMastheadHost1 from "figma:asset/de18f2b37409892e5c0a14db555a8a769f9bae86.png";
@@ -8,23 +7,80 @@ import imgMasthead from "figma:asset/53b38aaaa1c16e962ca4a63dc19588b5c30087d9.pn
 import { Menu, X } from "lucide-react";
 import DesktopIconSearchClose from "@/imports/DesktopIconSearchClose";
 
+/** Single source of truth for the primary nav links, shared by the desktop
+ * bar and the mobile fullscreen menu. Items without a `to` don't have a
+ * page yet, so they render as inert placeholders. */
+const NAV_ITEMS: { label: string; to?: string }[] = [
+  { label: "EPISODES", to: "/episodes" },
+  { label: "BE A GUEST" },
+  { label: "WATCH" },
+  { label: "TICKETS" },
+];
+
+function NavLink({
+  item,
+  className,
+  onNavigate,
+}: {
+  item: { label: string; to?: string };
+  className: string;
+  onNavigate?: () => void;
+}) {
+  if (item.to) {
+    return (
+      <Link to={item.to} className={className} onClick={onNavigate}>
+        {item.label}
+      </Link>
+    );
+  }
+  return (
+    <a href="#" className={className} onClick={onNavigate}>
+      {item.label}
+    </a>
+  );
+}
+
 export function NavigationBar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [zipCode, setZipCode] = useState("90026");
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
+  // Lock background scroll while the fullscreen mobile menu is open.
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = "";
+      };
+    }
+  }, [mobileMenuOpen]);
+
+  const closeSearch = () => {
+    setSearchOpen(false);
+    setSearchQuery("");
+  };
+
   return (
-    <div className="w-full flex flex-col items-center" data-name="Navigation Bar">
+    <div
+      className="w-full flex flex-col items-center"
+      data-name="Navigation Bar"
+    >
       {/* Menu Bar with Time/Station Info and Navigation */}
       <div className="bg-white w-full h-[44px] flex justify-center">
         <div className="max-w-[1376px] w-full flex items-center justify-between px-4 min-[834px]:px-8 min-[1376px]:px-12 py-2 h-full relative">
-          {/* Search Overlay - Mobile (covers entire navbar, matches masthead width) */}
+          {/* Search Overlay - Mobile (covers the navbar, leaves room on the
+              right for the fixed search/close toggle button so it never moves) */}
           {searchOpen && (
             <div className="absolute left-0 right-0 top-0 bottom-0 bg-white flex items-center z-10 min-[834px]:hidden">
-              <div className="bg-[#e4fafc] flex gap-[8px] h-[44px] items-center px-[24px] py-[7px] w-full">
+              <div className="bg-[#e4fafc] flex gap-[8px] h-[44px] items-center pl-[24px] pr-[42px] w-full">
                 <div className="h-[13.673px] w-[13.672px] shrink-0">
-                  <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 13.6716 13.6726">
+                  <svg
+                    className="block size-full"
+                    fill="none"
+                    preserveAspectRatio="none"
+                    viewBox="0 0 13.6716 13.6726"
+                  >
                     <path d={searchSvgPaths.p29d17c00} fill="#999999" />
                   </svg>
                 </div>
@@ -36,27 +92,22 @@ export function NavigationBar() {
                   className="bg-transparent font-['Inter:Regular',sans-serif] font-normal text-[16px] text-[#383838] placeholder:text-[#959595] outline-none flex-1"
                   autoFocus
                 />
-                <button
-                  onClick={() => {
-                    setSearchOpen(false);
-                    setSearchQuery("");
-                  }}
-                  className="w-[18px] h-[18px] shrink-0"
-                >
-                  <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 18 18">
-                    <path d={searchSvgPaths.p3d0f4200} fill="#FC5872" />
-                  </svg>
-                </button>
               </div>
             </div>
           )}
 
-          {/* Search Overlay - Desktop (covers all menu items) */}
+          {/* Search Overlay - Desktop (covers the menu items, leaves room on
+              the right for the fixed search/close toggle button) */}
           {searchOpen && (
             <div className="hidden min-[834px]:flex absolute top-0 bottom-0 right-4 min-[834px]:right-8 min-[1376px]:right-12 z-10 items-center bg-white">
-              <div className="bg-[#e4fafc] flex gap-[8px] h-[28px] items-center px-[16px] py-[7px] min-w-[400px]">
+              <div className="bg-[#e4fafc] flex gap-[8px] h-[28px] items-center pl-[16px] pr-[34px] min-w-[400px]">
                 <div className="h-[13.673px] w-[13.672px] shrink-0">
-                  <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 13.6716 13.6726">
+                  <svg
+                    className="block size-full"
+                    fill="none"
+                    preserveAspectRatio="none"
+                    viewBox="0 0 13.6716 13.6726"
+                  >
                     <path d={searchSvgPaths.p29d17c00} fill="#999999" />
                   </svg>
                 </div>
@@ -68,17 +119,6 @@ export function NavigationBar() {
                   className="bg-transparent font-['Inter:Regular',sans-serif] font-normal text-[12px] text-[#383838] placeholder:text-[#959595] outline-none flex-1"
                   autoFocus
                 />
-                <button
-                  onClick={() => {
-                    setSearchOpen(false);
-                    setSearchQuery("");
-                  }}
-                  className="w-[18px] h-[18px] shrink-0"
-                >
-                  <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 18 18">
-                    <path d={searchSvgPaths.p3d0f4200} fill="#FC5872" />
-                  </svg>
-                </button>
               </div>
             </div>
           )}
@@ -96,7 +136,8 @@ export function NavigationBar() {
             {/* Time and Station Info */}
             <div className="flex gap-[12px] items-center">
               <p className="text-[12px] min-[834px]:text-[14px] text-[#383838]">
-                <span className="font-bold">2:00pm</span> on <span className="font-bold">KNBC 4</span>
+                <span className="font-bold">2:00pm</span> on{" "}
+                <span className="font-bold">KNBC 4</span>
               </p>
               <div className="flex gap-[5px] items-center">
                 <div className="bg-[#e4fafc] border border-[#d3d3d3] rounded-[4px] px-2 py-1 h-[23px] min-w-[70px] flex items-center justify-center">
@@ -115,41 +156,57 @@ export function NavigationBar() {
           <div className="flex items-center gap-[24px]">
             {/* Desktop - Menu Items */}
             <div className="hidden min-[834px]:flex font-bold gap-[24px] items-center text-[12px] min-[834px]:text-[14px] text-[#7a7a7a]">
-              <Link to="/episodes" className="hover:opacity-80 transition-opacity">EPISODES</Link>
-              <Link to="/giveaways" className="hover:opacity-80 transition-opacity">GIVEAWAYS</Link>
+              {NAV_ITEMS.map((item) => (
+                <NavLink
+                  key={item.label}
+                  item={item}
+                  className="hover:opacity-80 transition-opacity"
+                />
+              ))}
             </div>
 
-            {/* Search Icon */}
+            {/* Search / Close toggle - this button's position never changes;
+                only the icon inside it swaps between the two states. */}
             <button
-              className="w-[18px] h-[18px]"
-              onClick={() => setSearchOpen(true)}
+              className="w-[18px] h-[18px] relative z-20 shrink-0"
+              onClick={() => (searchOpen ? closeSearch() : setSearchOpen(true))}
+              aria-label={searchOpen ? "Close search" : "Open search"}
             >
-              <DesktopIconSearchClose />
+              {searchOpen ? (
+                <svg
+                  className="block size-full"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  viewBox="0 0 18 18"
+                >
+                  <path d={searchSvgPaths.p3d0f4200} fill="#FC5872" />
+                </svg>
+              ) : (
+                <DesktopIconSearchClose />
+              )}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown - Only visible when menu is open */}
+      {/* Mobile Menu - fullscreen overlay, only visible when the menu is open */}
       {mobileMenuOpen && (
-        <div className="w-full bg-white py-4 px-4 min-[834px]:hidden">
-          <div className="max-w-[1376px] mx-auto flex flex-col gap-4">
-            <Link to="/episodes" className="font-bold text-[12px] min-[834px]:text-[14px] text-[#7a7a7a]">
-              EPISODES
-            </Link>
-            <Link to="/giveaways" className="font-bold text-[12px] min-[834px]:text-[14px] text-[#7a7a7a]">
-              GIVEAWAYS
-            </Link>
-            <a href="#" className="font-bold text-[12px] min-[834px]:text-[14px] text-[#7a7a7a]">
-              WHERE TO WATCH
-            </a>
-            <a href="#" className="font-bold text-[12px] min-[834px]:text-[14px] text-[#7a7a7a]">
-              BE ON THE SHOW
-            </a>
-            <a href="#" className="font-bold text-[12px] min-[834px]:text-[14px] text-[#7a7a7a]">
-              GET TICKETS
-            </a>
-          </div>
+        <div className="fixed inset-0 z-50 bg-[#1f9bc1] flex flex-col items-center justify-center gap-10 min-[834px]:hidden">
+          <button
+            className="absolute top-4 right-4 text-white"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-label="Close menu"
+          >
+            <X size={28} />
+          </button>
+          {NAV_ITEMS.map((item) => (
+            <NavLink
+              key={item.label}
+              item={item}
+              onNavigate={() => setMobileMenuOpen(false)}
+              className="font-['Inter:Bold',sans-serif] font-bold text-[24px] text-white uppercase tracking-wide"
+            />
+          ))}
         </div>
       )}
 
@@ -165,14 +222,17 @@ export function NavigationBar() {
 
           {/* Content */}
           <div className="relative flex flex-row items-center justify-between px-4 min-[834px]:px-8 min-[1376px]:px-[80px]">
-            {/* Logo */}
-            <div className="flex items-center justify-center py-4 min-[834px]:py-[16px] w-[100px] min-[834px]:w-[125px] min-[1376px]:w-[202.744px]">
+            {/* Logo - links home so subpages can get back */}
+            <Link
+              to="/"
+              className="flex items-center justify-center py-4 min-[834px]:py-[16px] w-[100px] min-[834px]:w-[125px] min-[1376px]:w-[202.744px]"
+            >
               <img
                 alt="Sherri Logo"
                 className="block max-w-none h-[64px] min-[834px]:h-[80px] min-[1376px]:h-[124px] w-auto"
                 src={imgLogoSherriUnderline}
               />
-            </div>
+            </Link>
 
             {/* Host Image - Show on all screen sizes */}
             <div className="flex items-end h-[120px] w-[116px] min-[834px]:h-[160px] min-[834px]:w-[155px] min-[1376px]:h-[191px] min-[1376px]:w-[197px]">
