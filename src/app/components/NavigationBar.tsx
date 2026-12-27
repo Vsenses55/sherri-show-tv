@@ -116,9 +116,7 @@ export function NavigationBar() {
             {/* Desktop - Menu Items */}
             <div className="hidden min-[834px]:flex font-bold gap-[24px] items-center text-[12px] min-[834px]:text-[14px] text-[#7a7a7a]">
               <Link to="/episodes" className="hover:opacity-80 transition-opacity">EPISODES</Link>
-              <Link to="/videos" className="hover:opacity-80 transition-opacity">VIDEOS</Link>
               <Link to="/giveaways" className="hover:opacity-80 transition-opacity">GIVEAWAYS</Link>
-              <Link to="/articles" className="hover:opacity-80 transition-opacity">ARTICLES</Link>
             </div>
 
             {/* Search Icon */}
@@ -139,14 +137,8 @@ export function NavigationBar() {
             <Link to="/episodes" className="font-bold text-[12px] min-[834px]:text-[14px] text-[#7a7a7a]">
               EPISODES
             </Link>
-            <Link to="/videos" className="font-bold text-[12px] min-[834px]:text-[14px] text-[#7a7a7a]">
-              VIDEOS
-            </Link>
             <Link to="/giveaways" className="font-bold text-[12px] min-[834px]:text-[14px] text-[#7a7a7a]">
               GIVEAWAYS
-            </Link>
-            <Link to="/articles" className="font-bold text-[12px] min-[834px]:text-[14px] text-[#7a7a7a]">
-              ARTICLES
             </Link>
             <a href="#" className="font-bold text-[12px] min-[834px]:text-[14px] text-[#7a7a7a]">
               WHERE TO WATCH

@@ -14,11 +14,9 @@ interface EpisodesSectionProps {
   title: string;
   episodes: Episode[];
   headingLevel?: "h1" | "h2";
-  /** Defaults to showing every episode in place. */
-  onSeeMoreClick?: () => void;
 }
 
-export function EpisodesSection({ title, episodes, headingLevel, onSeeMoreClick }: EpisodesSectionProps) {
+export function EpisodesSection({ title, episodes, headingLevel }: EpisodesSectionProps) {
   const [visibleCount, setVisibleCount] = useState(INITIAL_COUNT);
   const hasMore = visibleCount < episodes.length;
   const visible = episodes.slice(0, visibleCount);
@@ -37,8 +35,8 @@ export function EpisodesSection({ title, episodes, headingLevel, onSeeMoreClick 
         <SectionHeader
           title={title}
           headingLevel={headingLevel}
-          showSeeMore={Boolean(onSeeMoreClick) || hasMore}
-          onSeeMoreClick={onSeeMoreClick ?? (() => setVisibleCount(episodes.length))}
+          showSeeMore={hasMore}
+          onSeeMoreClick={() => setVisibleCount(episodes.length)}
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-[24px] gap-y-[48px]">
