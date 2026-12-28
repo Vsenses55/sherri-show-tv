@@ -81,7 +81,7 @@ export function NavigationBar() {
               right for the fixed search/close toggle button so it never moves) */}
           {searchOpen && (
             <div className="absolute left-0 right-0 top-0 bottom-0 bg-white flex items-center z-10 min-[834px]:hidden">
-              <div className="bg-[#e4fafc] flex gap-[8px] h-[44px] items-center pl-[12px] pr-[21px] w-full">
+              <div className="bg-[#e4fafc] flex gap-[8px] h-[44px] items-center pl-[12px] pr-[34px] w-full">
                 <div className="h-[13.673px] w-[13.672px] shrink-0">
                   <svg
                     className="block size-full"
@@ -108,7 +108,7 @@ export function NavigationBar() {
               the right for the fixed search/close toggle button) */}
           {searchOpen && (
             <div className="hidden min-[834px]:flex absolute top-0 bottom-0 right-4 min-[834px]:right-[16px] min-[1376px]:right-[32px] z-10 items-center bg-white">
-              <div className="bg-[#e4fafc] flex gap-[8px] h-[28px] items-center pl-[8px] pr-[17px] min-w-[400px]">
+              <div className="bg-[#e4fafc] flex gap-[8px] h-[28px] items-center pl-[8px] pr-[30px] min-w-[400px]">
                 <div className="h-[13.673px] w-[13.672px] shrink-0">
                   <svg
                     className="block size-full"
@@ -160,8 +160,9 @@ export function NavigationBar() {
             </div>
           </div>
 
-          {/* Right - Menu Items and Search grouped together */}
-          <div className="flex items-center gap-[24px]">
+          {/* Right - Menu Items (right padding clears the absolutely
+              positioned search/close toggle so items never sit under it) */}
+          <div className="flex items-center gap-[24px] pr-[42px] min-[1376px]:pr-[58px]">
             {/* Desktop - Menu Items */}
             <div className="hidden min-[834px]:flex font-bold gap-[24px] items-center text-[12px] min-[834px]:text-[14px] text-[#7a7a7a]">
               {NAV_ITEMS.map((item) => (
@@ -172,28 +173,30 @@ export function NavigationBar() {
                 />
               ))}
             </div>
-
-            {/* Search / Close toggle - this button's position never changes;
-                only the icon inside it swaps between the two states. */}
-            <button
-              className="w-[18px] h-[18px] relative z-20 shrink-0"
-              onClick={() => (searchOpen ? closeSearch() : setSearchOpen(true))}
-              aria-label={searchOpen ? "Close search" : "Open search"}
-            >
-              {searchOpen ? (
-                <svg
-                  className="block size-full"
-                  fill="none"
-                  preserveAspectRatio="none"
-                  viewBox="0 0 18 18"
-                >
-                  <path d={searchSvgPaths.p3d0f4200} fill="#FC5872" />
-                </svg>
-              ) : (
-                <DesktopIconSearchClose />
-              )}
-            </button>
           </div>
+
+          {/* Search / Close toggle - pinned at the same inset as each bar's
+              own left-side icon (12px mobile, 8px desktop) so the gap reads
+              identical on both sides. Position never changes between the
+              two states; only the icon inside swaps. */}
+          <button
+            className="absolute right-[12px] min-[834px]:right-[24px] min-[1376px]:right-[40px] top-1/2 -translate-y-1/2 w-[18px] h-[18px] z-20 shrink-0"
+            onClick={() => (searchOpen ? closeSearch() : setSearchOpen(true))}
+            aria-label={searchOpen ? "Close search" : "Open search"}
+          >
+            {searchOpen ? (
+              <svg
+                className="block size-full"
+                fill="none"
+                preserveAspectRatio="none"
+                viewBox="0 0 18 18"
+              >
+                <path d={searchSvgPaths.p3d0f4200} fill="#FC5872" />
+              </svg>
+            ) : (
+              <DesktopIconSearchClose />
+            )}
+          </button>
         </div>
       </div>
 
