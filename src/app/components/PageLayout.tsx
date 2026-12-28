@@ -8,8 +8,15 @@ import { Ticker } from "./Ticker";
 import imgBannerSmall from "figma:asset/b814c09559e840f08c23af5fd54c2a70380c4b63.png";
 import imgBannerWide from "@/assets/sherri-banner-728x90.jpg";
 
+interface PageLayoutProps {
+  children: ReactNode;
+  showAbout?: boolean;
+  /** Repeats the promo at full size above the footer */
+  showBottomBanner?: boolean;
+}
+
 /** Shared frame for inner pages: nav, ticker and banner above; about, newsletter and footer below. */
-export function PageLayout({ children, showAbout = true }: { children: ReactNode; showAbout?: boolean }) {
+export function PageLayout({ children, showAbout = true, showBottomBanner = false }: PageLayoutProps) {
   return (
     <div className="min-h-screen bg-white">
       <NavigationBar />
@@ -46,6 +53,12 @@ export function PageLayout({ children, showAbout = true }: { children: ReactNode
           <StayConnected />
         </ScrollReveal>
       </div>
+
+      {showBottomBanner && (
+        <div className="flex justify-center px-[16px] sm:px-[40px] pt-[20px] pb-[60px] sm:pb-[80px]">
+          <img alt="Promo Codes Available" className="block w-full max-w-[970px] h-auto" src={imgBannerSmall} />
+        </div>
+      )}
 
       <footer className="px-[16px] sm:px-[40px] pb-[40px]">
         <Footer />

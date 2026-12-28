@@ -45,9 +45,9 @@ export function Footer() {
               <Link to="/articles" className="font-['Inter:Regular',sans-serif] font-normal text-[12px] text-[#e4fafc] leading-[22px] pr-[16px] hover:text-white transition-colors">
                 ARTICLES
               </Link>
-              <button type="button" className="font-['Inter:Regular',sans-serif] font-normal text-[12px] text-[#e4fafc] leading-[22px] pr-[16px] hover:text-white transition-colors text-left">
+              <Link to="/where-to-watch" className="font-['Inter:Regular',sans-serif] font-normal text-[12px] text-[#e4fafc] leading-[22px] pr-[16px] hover:text-white transition-colors">
                 WHERE TO WATCH
-              </button>
+              </Link>
               <button type="button" className="font-['Inter:Regular',sans-serif] font-normal text-[12px] text-[#e4fafc] leading-[22px] pr-[16px] hover:text-white transition-colors text-left">
                 BE ON THE SHOW
               </button>

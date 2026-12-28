@@ -1,13 +1,11 @@
-type ListingData = {
-  id: string;
-  location: string;
-  station: string;
-  time: string;
-  state: string;
-};
+import { useState } from "react";
+import { homepageListings, type ListingData } from "../data/listings";
+import { StateSelect } from "./StateSelect";
 
 type ListingsProps = {
   data?: ListingData[];
+  /** Adds the dropdown that narrows the table to one state */
+  showStateFilter?: boolean;
 };
 
 function Wrapper({ children }: React.PropsWithChildren<{}>) {
@@ -72,23 +70,7 @@ function TypeScaleText({ text }: TypeScaleTextProps) {
   );
 }
 
-const defaultData: ListingData[] = [
-  { id: "1", location: "Birmingham", station: "WVTM", time: "2pm, M-F", state: "ALABAMA" },
-  { id: "2", location: "Mobile", station: "WKRG", time: "2pm, M-F", state: "ALABAMA" },
-  { id: "3", location: "Montgomery", station: "WSFA", time: "2pm, M-F", state: "ALABAMA" },
-  { id: "4", location: "Huntsville", station: "WAFF", time: "2pm, M-F", state: "ALABAMA" },
-  { id: "5", location: "Phoenix", station: "KTVK", time: "3pm, M-F", state: "ARIZONA" },
-  { id: "6", location: "Tucson", station: "KGUN", time: "3pm, M-F", state: "ARIZONA" },
-  { id: "7", location: "Los Angeles", station: "KTLA", time: "1pm, M-F", state: "CALIFORNIA" },
-  { id: "8", location: "San Diego", station: "KGTV", time: "1pm, M-F", state: "CALIFORNIA" },
-  { id: "9", location: "San Francisco", station: "KGO", time: "1pm, M-F", state: "CALIFORNIA" },
-  { id: "10", location: "Denver", station: "KMGH", time: "2pm, M-F", state: "COLORADO" },
-  { id: "11", location: "Miami", station: "WPLG", time: "3pm, M-F", state: "FLORIDA" },
-  { id: "12", location: "Tampa", station: "WFLA", time: "3pm, M-F", state: "FLORIDA" },
-  { id: "13", location: "Atlanta", station: "WSB", time: "2pm, M-F", state: "GEORGIA" },
-];
-
-export function Listings({ data = defaultData }: ListingsProps) {
+export function Listings({ data = homepageListings, showStateFilter = false }: ListingsProps) {
   // Group data by state
   const groupedData: { [key: string]: ListingData[] } = {};
   data.forEach((item) => {
@@ -98,10 +80,15 @@ export function Listings({ data = defaultData }: ListingsProps) {
     groupedData[item.state].push(item);
   });
 
+  const [selectedState, setSelectedState] = useState<string | null>(null);
+  const states = Object.keys(groupedData).sort();
+  const visibleStates = selectedState ? [selectedState] : states;
+
   return (
     <div className="content-stretch flex flex-col gap-[20px] sm:gap-[40px] items-start relative size-full">
+      {showStateFilter && <StateSelect states={states} value={selectedState} onChange={setSelectedState} />}
       <div className="bg-white max-w-full relative rounded-[8px] shrink-0 w-full overflow-x-auto">
-        <div className="flex flex-col min-w-[600px] overflow-clip relative rounded-[inherit] w-full">
+        <div className="flex flex-col min-w-[320px] overflow-clip relative rounded-[inherit] w-full">
           {/* Header Row */}
           <div className="grid grid-cols-[minmax(0,1.20fr)_minmax(0,0.75fr)_minmax(0,0.75fr)] h-[64px]">
             <Field2 additionalClassNames="col-1" text="LOCATION" />
@@ -110,9 +97,7 @@ export function Listings({ data = defaultData }: ListingsProps) {
           </div>
 
           {/* Data Rows */}
-          {Object.keys(groupedData)
-            .sort()
-            .map((state) => (
+          {visibleStates.map((state) => (
               <div key={state}>
                 {/* State Header */}
                 <div className="grid grid-cols-[minmax(0,1.20fr)_minmax(0,0.75fr)_minmax(0,0.75fr)]">
