@@ -1,8 +1,6 @@
-import { Accordion } from "./components/Accordion";
 import { Card } from "./components/Card";
 import { VideoPlayer } from "./components/VideoPlayer";
 import { NavigationBar } from "./components/NavigationBar";
-import { EventCalendar } from "./components/EventCalendar";
 import { Ticker } from "./components/Ticker";
 import { Footer } from "./components/Footer";
 import { ContentSection } from "./components/ContentSection";
@@ -171,48 +169,6 @@ export default function MyPage() {
                 imageUrl="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800"
               />
             </div>
-          </div>
-        </section>
-      </ScrollReveal>
-
-      {/* Accordion Section */}
-      <ScrollReveal>
-        <section className="px-[16px] sm:px-[40px] py-[40px] sm:py-[60px]">
-          <div className="max-w-[1200px] mx-auto">
-            <h2 className="font-['Inter:Black',sans-serif] font-black text-[24px] sm:text-[36px] text-[#222] mb-[30px] uppercase">
-              Frequently Asked Questions
-            </h2>
-            <Accordion
-              items={[
-                {
-                  title: "When does the show air?",
-                  content:
-                    "The Sherri Show airs weekdays. Check your local listings below for specific times in your area.",
-                },
-                {
-                  title: "How can I get tickets to the show?",
-                  content:
-                    "Tickets are available through our official website. Visit the tickets page to request seats for upcoming tapings.",
-                },
-                {
-                  title: "Can I submit a story or topic idea?",
-                  content:
-                    "Yes! We love hearing from our viewers. You can submit story ideas through our contact form or social media channels.",
-                },
-              ]}
-            />
-          </div>
-        </section>
-      </ScrollReveal>
-
-      {/* Event Calendar */}
-      <ScrollReveal>
-        <section className="px-[16px] sm:px-[40px] py-[40px] sm:py-[60px] bg-white">
-          <div className="max-w-[1200px] mx-auto">
-            <h2 className="font-['Inter:Black',sans-serif] font-black text-[24px] sm:text-[36px] text-[#222] mb-[30px] uppercase">
-              Upcoming Events
-            </h2>
-            <EventCalendar />
           </div>
         </section>
       </ScrollReveal>

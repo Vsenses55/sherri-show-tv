@@ -121,10 +121,10 @@ export function NavigationBar() {
                 <span className="font-bold">KNBC 4</span>
               </p>
               <div className="flex gap-[5px] items-center">
-                <div className="bg-[#e4fafc] border border-[#d3d3d3] rounded-[4px] px-2 py-1 h-[23px] min-w-[70px] flex items-center justify-center">
+                <div className="bg-[#e4fafc] border border-[#d3d3d3] rounded-[4px] px-2 py-1 h-[23px] min-[834px]:h-[28px] min-w-[70px] flex items-center justify-center">
                   <p className="text-[12px] text-[#383838]">{zipCode}</p>
                 </div>
-                <button className="bg-[#f4f4f4] rounded-[4px] px-[11px] py-[4px] h-[23px] min-w-[70px]">
+                <button className="bg-[#f4f4f4] rounded-[4px] px-[11px] py-[4px] h-[23px] min-[834px]:h-[28px] min-w-[70px]">
                   <p className="font-['Inter:Black',sans-serif] font-black text-[10px] text-[#d3d3d3] uppercase">
                     CHANGE
                   </p>
@@ -136,9 +136,9 @@ export function NavigationBar() {
           {/* Right - Menu Items, swapped for the search bar when search is
               open (not just covered by it) so nothing can peek out from
               underneath; right padding clears the toggle button */}
-          <div className="flex items-center gap-[24px] pr-[22px] min-[834px]:flex-1 min-[834px]:justify-end">
+          <div className="flex items-center gap-[24px] pr-[16px] min-[834px]:flex-1 min-[834px]:justify-end">
             {searchOpen ? (
-              <div className="hidden min-[834px]:flex bg-[#e4fafc] gap-[8px] h-[28px] items-center pl-[8px] pr-[12px] ml-[12px] rounded-[4px] flex-1">
+              <div className="hidden min-[834px]:flex bg-[#e4fafc] gap-[8px] h-[28px] items-center pl-[8px] pr-[12px] ml-[6px] rounded-[4px] flex-1">
                 <div className="h-[13.673px] w-[13.672px] shrink-0">
                   <svg
                     className="block size-full"
@@ -176,7 +176,7 @@ export function NavigationBar() {
               move). Only the icon inside swaps. Positioned to sit flush
               against the bar's own right edge when open. */}
           <button
-            className="absolute right-[12px] min-[834px]:right-[24px] min-[1376px]:right-[40px] top-1/2 -translate-y-1/2 w-[18px] h-[18px] z-20 shrink-0"
+            className="absolute right-[12px] min-[834px]:right-[24px] min-[1376px]:right-[40px] top-1/2 -translate-y-1/2 w-[18px] h-[18px] z-20 shrink-0 touch-manipulation"
             onClick={() => (searchOpen ? closeSearch() : setSearchOpen(true))}
             aria-label={searchOpen ? "Close search" : "Open search"}
           >
