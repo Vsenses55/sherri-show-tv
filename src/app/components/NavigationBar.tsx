@@ -136,9 +136,9 @@ export function NavigationBar() {
           {/* Right - Menu Items, swapped for the search bar when search is
               open (not just covered by it) so nothing can peek out from
               underneath; right padding clears the toggle button */}
-          <div className="flex items-center gap-[24px] pr-[42px] min-[1376px]:pr-[58px] min-[834px]:flex-1 min-[834px]:justify-end">
+          <div className="flex items-center gap-[24px] pr-[10px] min-[834px]:flex-1 min-[834px]:justify-end">
             {searchOpen ? (
-              <div className="hidden min-[834px]:flex bg-[#e4fafc] gap-[8px] h-[28px] items-center pl-[8px] pr-[30px] flex-1">
+              <div className="hidden min-[834px]:flex bg-[#e4fafc] gap-[8px] h-[28px] items-center pl-[8px] pr-[12px] flex-1">
                 <div className="h-[13.673px] w-[13.672px] shrink-0">
                   <svg
                     className="block size-full"
