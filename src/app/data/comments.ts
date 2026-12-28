@@ -24,6 +24,12 @@ export const sampleComments: EpisodeComment[] = [
   { id: "sample-3", author: "Name Surname", text: TEXT, createdAt: daysAgo(22) },
   { id: "sample-4", author: "Name Surname", text: TEXT, createdAt: daysAgo(21), parentId: "sample-3" },
   { id: "sample-5", author: "Name Surname", text: TEXT, createdAt: daysAgo(20), parentId: "sample-4" },
+  { id: "sample-6", author: "Name Surname", text: TEXT, createdAt: daysAgo(23) },
+  { id: "sample-7", author: "Name Surname", text: TEXT, createdAt: daysAgo(22), parentId: "sample-6" },
+  { id: "sample-8", author: "Name Surname", text: TEXT, createdAt: daysAgo(24) },
+  { id: "sample-9", author: "Name Surname", text: TEXT, createdAt: daysAgo(25) },
+  { id: "sample-10", author: "Name Surname", text: TEXT, createdAt: daysAgo(26) },
+  { id: "sample-11", author: "Name Surname", text: TEXT, createdAt: daysAgo(27) },
 ];
 
 export const sampleReactions: Record<Reaction, number> = {

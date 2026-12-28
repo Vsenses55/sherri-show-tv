@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactElement } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactElement } from "react";
 import { formatDistanceToNowStrict } from "date-fns";
 import { sampleComments, sampleRecommends, type EpisodeComment } from "../data/comments";
 import { Button } from "./Button";
@@ -9,6 +9,8 @@ type Sort = "newest" | "oldest" | "top";
 type Votes = Partial<Record<string, 1 | -1>>;
 
 const MAX_LENGTH = 1000;
+// Conversations shown at first, and added by each click on More Comments
+const PAGE_SIZE = 3;
 const REGULAR = "font-['Inter:Regular',sans-serif] font-normal";
 const BOLD = "font-['Inter:Bold',sans-serif] font-bold";
 const FOCUS = "rounded-[2px] outline-none focus-visible:ring-2 focus-visible:ring-[#222] focus-visible:ring-offset-2";
@@ -19,6 +21,19 @@ function initials(name: string) {
   const words = name.trim().split(/\s+/);
   const last = words.length > 1 ? words[words.length - 1] : "";
   return ([...words[0]][0] + ([...last][0] ?? "")).toUpperCase();
+}
+
+/** Enough conversations to include the comment a shared link points to. */
+function initialVisibleCount(comments: EpisodeComment[]) {
+  let target = comments.find((comment) => `#${comment.id}` === window.location.hash);
+  while (target?.parentId) {
+    const { parentId } = target;
+    target = comments.find((comment) => comment.id === parentId);
+  }
+  if (!target) return PAGE_SIZE;
+  const { createdAt } = target;
+  const position = comments.filter((comment) => !comment.parentId && comment.createdAt >= createdAt).length;
+  return Math.max(PAGE_SIZE, position);
 }
 
 function timeAgo(time: number) {
@@ -130,6 +145,9 @@ export function EpisodeComments({ episodeNumber }: { episodeNumber: number }) {
   const listRef = useRef<HTMLDivElement>(null);
 
   const comments = [...sampleComments, ...myComments];
+  const [visibleCount, setVisibleCount] = useState(() => initialVisibleCount(comments));
+  // Comments whose replies are hidden
+  const [collapsed, setCollapsed] = useState<string[]>([]);
   const scoreOf = (comment: EpisodeComment): number => votes[comment.id] ?? 0;
   const compare = (a: EpisodeComment, b: EpisodeComment) => {
     if (sort === "oldest") return a.createdAt - b.createdAt;
@@ -137,14 +155,59 @@ export function EpisodeComments({ episodeNumber }: { episodeNumber: number }) {
     return b.createdAt - a.createdAt;
   };
 
+  // Shared links: go to the comment, then again once images above it have loaded and shifted the page
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    const scrollToTarget = () => {
+      if (id) listRef.current?.querySelector(`#${CSS.escape(id)}`)?.scrollIntoView();
+    };
+    scrollToTarget();
+    if (document.readyState === "complete") return;
+    window.addEventListener("load", scrollToTarget);
+    return () => window.removeEventListener("load", scrollToTarget);
+  }, []);
+
+  const threads = comments.filter((comment) => !comment.parentId).sort(compare);
+
+  const focusComment = (id: string, preventScroll = true) => {
+    requestAnimationFrame(() => {
+      listRef.current?.querySelector<HTMLElement>(`#${id}`)?.focus({ preventScroll });
+    });
+  };
+
+  const showMore = () => {
+    const firstNew = threads[visibleCount];
+    setVisibleCount(visibleCount + PAGE_SIZE);
+    if (firstNew) focusComment(firstNew.id);
+  };
+
+  const countReplies = (id: string): number =>
+    comments
+      .filter((comment) => comment.parentId === id)
+      .reduce((total, reply) => total + 1 + countReplies(reply.id), 0);
+
+  const toggleReplies = (id: string) => {
+    setCollapsed(collapsed.includes(id) ? collapsed.filter((item) => item !== id) : [...collapsed, id]);
+  };
+
+  // Clicking anywhere on a comment works too, except on its controls or while selecting text
+  const handleCommentClick = (event: MouseEvent<HTMLElement>, id: string) => {
+    if ((event.target as HTMLElement).closest("button, a, form")) return;
+    if (window.getSelection()?.toString()) return;
+    toggleReplies(id);
+  };
+
   const post = (text: string, parentId?: string) => {
     const id = `comment-${Date.now()}`;
     setMyComments([...myComments, { id, author: name.trim(), text, createdAt: Date.now(), parentId, isMine: true }]);
     setOpenForm(null);
-    if (!parentId) setSort("newest");
-    requestAnimationFrame(() => {
-      listRef.current?.querySelector<HTMLElement>(`#${id}`)?.focus({ preventScroll: Boolean(!parentId) });
-    });
+    if (parentId) {
+      setCollapsed(collapsed.filter((item) => item !== parentId));
+    } else {
+      setSort("newest");
+      setVisibleCount(visibleCount + 1);
+    }
+    focusComment(id, !parentId);
   };
 
   const remove = (id: string) => {
@@ -166,10 +229,18 @@ export function EpisodeComments({ episodeNumber }: { episodeNumber: number }) {
       .filter((item) => item.parentId === comment.id)
       .sort((a, b) => a.createdAt - b.createdAt);
     const score = scoreOf(comment);
+    const replyCount = countReplies(comment.id);
+    const isCollapsed = collapsed.includes(comment.id);
     const indent = ["", "pl-[24px] min-[834px]:pl-[60px]", "pl-[36px] min-[834px]:pl-[83px]"][Math.min(depth, 2)];
 
     return [
-      <article key={comment.id} id={comment.id} tabIndex={-1} className={`flex gap-[11px] outline-none scroll-mt-[24px] ${indent}`}>
+      <article
+        key={comment.id}
+        id={comment.id}
+        tabIndex={-1}
+        onClick={replyCount > 0 ? (event) => handleCommentClick(event, comment.id) : undefined}
+        className={`flex gap-[11px] outline-none scroll-mt-[24px] ${replyCount > 0 ? "cursor-pointer" : ""} ${indent}`}
+      >
         <Avatar name={comment.author} />
         <div className="flex-1 min-w-0 flex flex-col gap-[4px]">
           <div className="flex flex-wrap items-center gap-x-[6px] text-[12px] leading-[19px] text-[#646464]">
@@ -219,6 +290,20 @@ export function EpisodeComments({ episodeNumber }: { episodeNumber: number }) {
             ) : (
               <ShareButton hash={`#${comment.id}`}>Share ›</ShareButton>
             )}
+            {replyCount > 0 && (
+              <>
+                <span aria-hidden="true">•</span>
+                <button
+                  type="button"
+                  aria-expanded={!isCollapsed}
+                  onClick={() => toggleReplies(comment.id)}
+                  className={`${ACTION} flex items-center gap-[4px] text-[#197c9a]!`}
+                >
+                  {isCollapsed ? "Show" : "Hide"} {replyCount} {replyCount === 1 ? "reply" : "replies"}
+                  <CommentIcon name={isCollapsed ? "down" : "up"} className="scale-140" />
+                </button>
+              </>
+            )}
           </div>
           {openForm === comment.id && (
             <div className="pt-[12px]">
@@ -233,7 +318,7 @@ export function EpisodeComments({ episodeNumber }: { episodeNumber: number }) {
           )}
         </div>
       </article>,
-      ...replies.flatMap((reply) => renderThread(reply, depth + 1, comment)),
+      ...(isCollapsed ? [] : replies.flatMap((reply) => renderThread(reply, depth + 1, comment))),
     ];
   };
 
@@ -310,11 +395,18 @@ export function EpisodeComments({ episodeNumber }: { episodeNumber: number }) {
       </div>
 
       <div ref={listRef} className="flex flex-col gap-[24px] pt-[32px] pb-[24px]">
-        {comments
-          .filter((comment) => !comment.parentId)
-          .sort(compare)
-          .flatMap((comment) => renderThread(comment, 0))}
+        {threads.slice(0, visibleCount).flatMap((comment) => renderThread(comment, 0))}
       </div>
+
+      {visibleCount < threads.length && (
+        <button
+          type="button"
+          onClick={showMore}
+          className="block w-full h-[50px] mb-[45px] rounded-[4px] border border-[#7a7a7a] bg-white hover:bg-[#e4fafc] transition-colors font-['Inter:Black',sans-serif] font-black text-[14px] leading-[16px] text-[#646464] uppercase outline-none focus-visible:ring-2 focus-visible:ring-[#222] focus-visible:ring-offset-2"
+        >
+          More comments
+        </button>
+      )}
 
       <div className={`${REGULAR} flex flex-wrap gap-x-[18px] gap-y-[8px] pt-[16px] border-t-[3px] border-[#e9e9e9] text-[13px] leading-[18px] text-[#646464]`}>
         <a href="#stay-connected" className={`flex items-center gap-[4px] hover:text-[#222] transition-colors ${FOCUS}`}>
