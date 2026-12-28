@@ -159,7 +159,7 @@ export function NavigationBar() {
                 />
               </div>
             ) : (
-              <div className="hidden min-[834px]:flex font-bold gap-[24px] items-center text-[12px] min-[834px]:text-[14px] text-[#7a7a7a]">
+              <div className="hidden min-[834px]:flex font-bold gap-[24px] items-center pr-[16px] text-[12px] min-[834px]:text-[14px] text-[#7a7a7a]">
                 {NAV_ITEMS.map((item) => (
                   <NavLink
                     key={item.label}
