@@ -81,7 +81,7 @@ export function NavigationBar() {
               right for the fixed search/close toggle button so it never moves) */}
           {searchOpen && (
             <div className="absolute left-0 right-0 top-0 bottom-0 bg-white flex items-center z-10 min-[834px]:hidden">
-              <div className="bg-[#e4fafc] flex gap-[8px] h-[44px] items-center pl-[12px] pr-[34px] w-full">
+              <div className="bg-[#e4fafc] flex gap-[8px] h-[44px] items-center pl-[12px] pr-[12px] w-full">
                 <div className="h-[13.673px] w-[13.672px] shrink-0">
                   <svg
                     className="block size-full"
@@ -100,6 +100,20 @@ export function NavigationBar() {
                   className="bg-transparent font-['Inter:Regular',sans-serif] font-normal text-[16px] text-[#383838] placeholder:text-[#959595] outline-none flex-1"
                   autoFocus
                 />
+                <button
+                  className="w-[18px] h-[18px] shrink-0"
+                  onClick={closeSearch}
+                  aria-label="Close search"
+                >
+                  <svg
+                    className="block size-full"
+                    fill="none"
+                    preserveAspectRatio="none"
+                    viewBox="0 0 18 18"
+                  >
+                    <path d={searchSvgPaths.p3d0f4200} fill="#FC5872" />
+                  </svg>
+                </button>
               </div>
             </div>
           )}
@@ -138,7 +152,7 @@ export function NavigationBar() {
               underneath; right padding clears the toggle button */}
           <div className="flex items-center gap-[24px] pr-[42px] min-[1376px]:pr-[58px] min-[834px]:flex-1 min-[834px]:justify-end">
             {searchOpen ? (
-              <div className="hidden min-[834px]:flex bg-[#e4fafc] gap-[8px] h-[28px] items-center pl-[8px] pr-[30px] flex-1 max-w-[400px]">
+              <div className="hidden min-[834px]:flex bg-[#e4fafc] gap-[8px] h-[28px] items-center pl-[8px] pr-[8px] flex-1 max-w-[400px]">
                 <div className="h-[13.673px] w-[13.672px] shrink-0">
                   <svg
                     className="block size-full"
@@ -157,6 +171,20 @@ export function NavigationBar() {
                   className="bg-transparent font-['Inter:Regular',sans-serif] font-normal text-[12px] text-[#383838] placeholder:text-[#959595] outline-none flex-1"
                   autoFocus
                 />
+                <button
+                  className="w-[18px] h-[18px] shrink-0"
+                  onClick={closeSearch}
+                  aria-label="Close search"
+                >
+                  <svg
+                    className="block size-full"
+                    fill="none"
+                    preserveAspectRatio="none"
+                    viewBox="0 0 18 18"
+                  >
+                    <path d={searchSvgPaths.p3d0f4200} fill="#FC5872" />
+                  </svg>
+                </button>
               </div>
             ) : (
               <div className="hidden min-[834px]:flex font-bold gap-[24px] items-center text-[12px] min-[834px]:text-[14px] text-[#7a7a7a]">
@@ -171,28 +199,17 @@ export function NavigationBar() {
             )}
           </div>
 
-          {/* Search / Close toggle - pinned at the same inset as each bar's
-              own left-side icon (12px mobile, 8px desktop) so the gap reads
-              identical on both sides. Position never changes between the
-              two states; only the icon inside swaps. */}
-          <button
-            className="absolute right-[12px] min-[834px]:right-[24px] min-[1376px]:right-[40px] top-1/2 -translate-y-1/2 w-[18px] h-[18px] z-20 shrink-0"
-            onClick={() => (searchOpen ? closeSearch() : setSearchOpen(true))}
-            aria-label={searchOpen ? "Close search" : "Open search"}
-          >
-            {searchOpen ? (
-              <svg
-                className="block size-full"
-                fill="none"
-                preserveAspectRatio="none"
-                viewBox="0 0 18 18"
-              >
-                <path d={searchSvgPaths.p3d0f4200} fill="#FC5872" />
-              </svg>
-            ) : (
+          {/* Search trigger - only shown when search is closed; once open,
+              the close button lives inside the bar itself (see above). */}
+          {!searchOpen && (
+            <button
+              className="absolute right-[12px] min-[834px]:right-[24px] min-[1376px]:right-[40px] top-1/2 -translate-y-1/2 w-[18px] h-[18px] z-20 shrink-0"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Open search"
+            >
               <DesktopIconSearchClose />
-            )}
-          </button>
+            </button>
+          )}
         </div>
       </div>
 
