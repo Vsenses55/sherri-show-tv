@@ -104,33 +104,6 @@ export function NavigationBar() {
             </div>
           )}
 
-          {/* Search Overlay - Desktop (covers the menu items, leaves room on
-              the right for the fixed search/close toggle button) */}
-          {searchOpen && (
-            <div className="hidden min-[834px]:flex absolute top-0 bottom-0 right-4 min-[834px]:right-[16px] min-[1376px]:right-[32px] z-10 items-center bg-white">
-              <div className="bg-[#e4fafc] flex gap-[8px] h-[28px] items-center pl-[8px] pr-[30px] min-w-[400px]">
-                <div className="h-[13.673px] w-[13.672px] shrink-0">
-                  <svg
-                    className="block size-full"
-                    fill="none"
-                    preserveAspectRatio="none"
-                    viewBox="0 0 13.6716 13.6726"
-                  >
-                    <path d={searchSvgPaths.p29d17c00} fill="#999999" />
-                  </svg>
-                </div>
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search Sherri Show"
-                  className="bg-transparent font-['Inter:Regular',sans-serif] font-normal text-[12px] text-[#383838] placeholder:text-[#959595] outline-none flex-1"
-                  autoFocus
-                />
-              </div>
-            </div>
-          )}
-
           {/* Left - Mobile Hamburger or Desktop Time/Station Info */}
           <div className="flex gap-[12px] items-center">
             {/* Mobile - Hamburger Menu */}
@@ -160,19 +133,42 @@ export function NavigationBar() {
             </div>
           </div>
 
-          {/* Right - Menu Items (right padding clears the absolutely
-              positioned search/close toggle so items never sit under it) */}
-          <div className="flex items-center gap-[24px] pr-[42px] min-[1376px]:pr-[58px]">
-            {/* Desktop - Menu Items */}
-            <div className="hidden min-[834px]:flex font-bold gap-[24px] items-center text-[12px] min-[834px]:text-[14px] text-[#7a7a7a]">
-              {NAV_ITEMS.map((item) => (
-                <NavLink
-                  key={item.label}
-                  item={item}
-                  className="hover:opacity-80 transition-opacity"
+          {/* Right - Menu Items, swapped for the search bar when search is
+              open (not just covered by it) so nothing can peek out from
+              underneath; right padding clears the toggle button */}
+          <div className="flex items-center gap-[24px] pr-[42px] min-[1376px]:pr-[58px] min-[834px]:flex-1 min-[834px]:justify-end">
+            {searchOpen ? (
+              <div className="hidden min-[834px]:flex bg-[#e4fafc] gap-[8px] h-[28px] items-center pl-[8px] pr-[30px] flex-1 max-w-[400px]">
+                <div className="h-[13.673px] w-[13.672px] shrink-0">
+                  <svg
+                    className="block size-full"
+                    fill="none"
+                    preserveAspectRatio="none"
+                    viewBox="0 0 13.6716 13.6726"
+                  >
+                    <path d={searchSvgPaths.p29d17c00} fill="#999999" />
+                  </svg>
+                </div>
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search Sherri Show"
+                  className="bg-transparent font-['Inter:Regular',sans-serif] font-normal text-[12px] text-[#383838] placeholder:text-[#959595] outline-none flex-1"
+                  autoFocus
                 />
-              ))}
-            </div>
+              </div>
+            ) : (
+              <div className="hidden min-[834px]:flex font-bold gap-[24px] items-center text-[12px] min-[834px]:text-[14px] text-[#7a7a7a]">
+                {NAV_ITEMS.map((item) => (
+                  <NavLink
+                    key={item.label}
+                    item={item}
+                    className="hover:opacity-80 transition-opacity"
+                  />
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Search / Close toggle - pinned at the same inset as each bar's
