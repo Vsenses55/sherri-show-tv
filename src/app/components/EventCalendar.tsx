@@ -186,10 +186,10 @@ export function EventCalendar() {
       {/* Events Section */}
       <div className="flex flex-col min-[834px]:flex-row gap-[24px] items-start justify-center w-full px-4 pt-[20px]">
         {/* Image Placeholder */}
-        <div className="bg-[#032a36] h-[262px] rounded-[8px] w-full min-[834px]:w-[443px] shrink-0" />
+        <div className="bg-[#032a36] h-[262px] rounded-[8px] w-full min-[834px]:w-[443px] min-w-0 shrink-0 min-[834px]:shrink" />
 
         {/* Event Details */}
-        <div className="flex flex-col gap-[36px] h-[262px] items-start justify-center w-full min-[834px]:w-[443px] shrink-0 px-[24px]">
+        <div className="flex flex-col gap-[36px] h-[262px] items-start justify-center w-full min-[834px]:w-[443px] min-w-0 shrink-0 min-[834px]:shrink px-[24px]">
           {selectedDate.events.length > 0 ? (
             selectedDate.events.map((event, index) => (
               <EventCard key={`${event.type}-${index}`} event={event} />

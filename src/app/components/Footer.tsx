@@ -51,9 +51,9 @@ export function Footer() {
               <button type="button" className="font-['Inter:Regular',sans-serif] font-normal text-[12px] text-[#e4fafc] leading-[22px] pr-[16px] hover:text-white transition-colors text-left">
                 BE ON THE SHOW
               </button>
-              <button type="button" className="font-['Inter:Regular',sans-serif] font-normal text-[12px] text-[#e4fafc] leading-[22px] pr-[16px] hover:text-white transition-colors text-left">
+              <Link to="/tickets" className="font-['Inter:Regular',sans-serif] font-normal text-[12px] text-[#e4fafc] leading-[22px] pr-[16px] hover:text-white transition-colors">
                 GET TICKETS
-              </button>
+              </Link>
             </div>
 
             {/* Nav Right */}

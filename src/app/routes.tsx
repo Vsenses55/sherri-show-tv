@@ -2,6 +2,7 @@ import { createBrowserRouter, Outlet, ScrollRestoration } from "react-router";
 import EpisodeDetailPage from "./EpisodeDetailPage";
 import EpisodesPage from "./EpisodesPage";
 import MyPage from "./MyPage";
+import TicketsPage from "./TicketsPage";
 import WhereToWatchPage from "./WhereToWatchPage";
 
 function Root() {
@@ -34,6 +35,10 @@ export const router = createBrowserRouter(
         {
           path: "/where-to-watch",
           element: <WhereToWatchPage />,
+        },
+        {
+          path: "/tickets",
+          element: <TicketsPage />,
         },
       ],
     },

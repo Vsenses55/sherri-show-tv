@@ -14,7 +14,7 @@ const NAV_ITEMS: { label: string; to?: string }[] = [
   { label: "EPISODES", to: "/episodes" },
   { label: "BE A GUEST" },
   { label: "WATCH", to: "/where-to-watch" },
-  { label: "TICKETS" },
+  { label: "TICKETS", to: "/tickets" },
 ];
 
 function NavLink({
