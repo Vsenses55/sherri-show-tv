@@ -1,6 +1,5 @@
 import { Accordion } from "./components/Accordion";
 import { Card } from "./components/Card";
-import { Listings } from "./components/Listings";
 import { VideoPlayer } from "./components/VideoPlayer";
 import { NavigationBar } from "./components/NavigationBar";
 import { EventCalendar } from "./components/EventCalendar";
@@ -214,18 +213,6 @@ export default function MyPage() {
               Upcoming Events
             </h2>
             <EventCalendar />
-          </div>
-        </section>
-      </ScrollReveal>
-
-      {/* Listings */}
-      <ScrollReveal>
-        <section className="px-[16px] sm:px-[40px] py-[40px] sm:py-[60px]">
-          <div className="max-w-[1200px] mx-auto">
-            <h2 className="font-['Inter:Black',sans-serif] font-black text-[24px] sm:text-[36px] text-[#222] mb-[30px] uppercase">
-              Local Listings
-            </h2>
-            <Listings />
           </div>
         </section>
       </ScrollReveal>

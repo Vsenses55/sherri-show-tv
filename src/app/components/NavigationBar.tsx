@@ -81,7 +81,7 @@ export function NavigationBar() {
               right for the fixed search/close toggle button so it never moves) */}
           {searchOpen && (
             <div className="absolute left-0 right-0 top-0 bottom-0 bg-white flex items-center z-10 min-[834px]:hidden">
-              <div className="bg-[#e4fafc] flex gap-[8px] h-[44px] items-center pl-[24px] pr-[42px] w-full">
+              <div className="bg-[#e4fafc] flex gap-[8px] h-[44px] items-center pl-[12px] pr-[21px] w-full">
                 <div className="h-[13.673px] w-[13.672px] shrink-0">
                   <svg
                     className="block size-full"
@@ -108,7 +108,7 @@ export function NavigationBar() {
               the right for the fixed search/close toggle button) */}
           {searchOpen && (
             <div className="hidden min-[834px]:flex absolute top-0 bottom-0 right-4 min-[834px]:right-[16px] min-[1376px]:right-[32px] z-10 items-center bg-white">
-              <div className="bg-[#e4fafc] flex gap-[8px] h-[28px] items-center pl-[16px] pr-[34px] min-w-[400px]">
+              <div className="bg-[#e4fafc] flex gap-[8px] h-[28px] items-center pl-[8px] pr-[17px] min-w-[400px]">
                 <div className="h-[13.673px] w-[13.672px] shrink-0">
                   <svg
                     className="block size-full"
@@ -199,7 +199,7 @@ export function NavigationBar() {
 
       {/* Mobile Menu - fullscreen overlay, only visible when the menu is open */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 bg-[#1f9bc1] flex flex-col items-center justify-center gap-10 min-[834px]:hidden">
+        <div className="fixed inset-0 z-50 bg-[#032a36] flex flex-col items-center justify-center gap-10 min-[834px]:hidden">
           <button
             className="absolute top-[10px] left-4 text-white"
             onClick={() => setMobileMenuOpen(false)}
@@ -220,11 +220,11 @@ export function NavigationBar() {
 
       {/* Masthead */}
       <div className="w-full">
-        <div className="max-w-[1376px] mx-auto relative rounded-[8px] overflow-hidden">
+        <div className="max-w-[1376px] mx-auto relative rounded-none min-[834px]:rounded-[8px] overflow-hidden">
           {/* Background Image */}
           <img
             alt=""
-            className="absolute inset-0 w-full h-full object-cover pointer-events-none rounded-[8px]"
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none rounded-none min-[834px]:rounded-[8px]"
             src={imgMasthead}
           />
 
